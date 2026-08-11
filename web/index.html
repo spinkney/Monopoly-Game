@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cfe5d5">
+  <title>Monopoly — Local Multiplayer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="setup-screen" class="screen setup-card">
+      <p class="eyebrow">LOCAL HOT-SEAT EDITION</p>
+      <h1>MONOPOLY</h1>
+      <p class="subtitle">Play with 2–4 people sharing this browser.</p>
+
+      <label class="count-control">
+        <span>Number of players</span>
+        <select id="player-count" aria-label="Number of players">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+
+      <div id="player-setup" class="player-setup"></div>
+      <button id="start-game" class="primary wide">Start local game</button>
+      <button id="resume-game" class="secondary wide hidden">Resume saved game</button>
+      <p id="save-summary" class="save-summary"></p>
+      <p class="hint">Pass the screen to the named player. Press Space to roll and Enter to end a completed turn.</p>
+    </section>
+
+    <section id="game-screen" class="screen game-layout hidden">
+      <div id="board" class="board" aria-label="Monopoly board">
+        <div class="board-center">
+          <span class="board-kicker">LOCAL MULTIPLAYER</span>
+          <strong>MONOPOLY</strong>
+          <span>U.S. EDITION</span>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <header>
+          <h2 id="turn-label">Player's turn</h2>
+          <div class="dice-row" aria-live="polite">
+            <div id="die-one" class="die"></div>
+            <span class="plus">+</span>
+            <div id="die-two" class="die"></div>
+            <strong id="dice-total">Roll the dice</strong>
+          </div>
+        </header>
+
+        <div class="controls">
+          <button id="roll-button" class="primary span-two">Roll dice</button>
+          <button id="pay-jail">Pay $50 to leave Jail</button>
+          <button id="use-card">Use jail-free card</button>
+          <button id="buy-button">Buy property</button>
+          <button id="decline-button">Decline</button>
+          <button id="manage-button">Manage properties</button>
+          <button id="trade-button">Propose trade</button>
+          <button id="bankrupt-button" class="danger span-two">Declare bankruptcy</button>
+          <button id="end-button" class="primary span-two">End turn</button>
+        </div>
+
+        <section class="panel players-panel">
+          <h3>Players</h3>
+          <div id="player-status"></div>
+        </section>
+
+        <section class="panel log-panel">
+          <h3>Game log</h3>
+          <div id="game-log" aria-live="polite"></div>
+        </section>
+
+        <footer>
+          <button id="new-game">New game</button>
+          <span id="autosave-status">Browser autosave on</span>
+          <button id="rules-button">Rules</button>
+        </footer>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <div id="modal-content"></div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
