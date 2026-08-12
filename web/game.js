@@ -71,7 +71,21 @@ const CHEST = [
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[c]);
 const money = (value) => `$${Number(value).toLocaleString()}`;
-const randomDie = () => Math.floor(Math.random() * 6) + 1;
+const DIE_SIDES = 6;
+const RANDOM_BYTE_VALUES = 256;
+// Accept the largest range divisible by six so every face has exactly 42 byte values.
+const ACCEPTED_DIE_VALUES = RANDOM_BYTE_VALUES - (RANDOM_BYTE_VALUES % DIE_SIDES);
+const browserRandomValues = (values) => {
+  if (!globalThis.crypto?.getRandomValues) throw new Error("Secure random number generation is unavailable in this browser.");
+  return globalThis.crypto.getRandomValues(values);
+};
+function randomDie(getRandomValues = browserRandomValues) {
+  const sample = new Uint8Array(1);
+  do {
+    getRandomValues(sample);
+  } while (sample[0] >= ACCEPTED_DIE_VALUES);
+  return (sample[0] % DIE_SIDES) + 1;
+}
 const delay = (milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds));
 const isPurchasable = (space) => ["property", "station", "utility"].includes(space.kind);
 
@@ -505,4 +519,4 @@ function initializeBrowser() {
 }
 
 if (typeof document !== "undefined") initializeBrowser();
-if (typeof module !== "undefined") module.exports = { game, SPACES, CHANCE, CHEST, rectForSpace, pipPositions, tokenSvg };
+if (typeof module !== "undefined") module.exports = { game, SPACES, CHANCE, CHEST, randomDie, rectForSpace, pipPositions, tokenSvg };
