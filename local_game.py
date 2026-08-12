@@ -11,6 +11,8 @@ from math import ceil
 from pathlib import Path
 from tkinter import colorchooser, messagebox, ttk
 
+from dice_rng import roll_dice_pair
+
 
 BOARD_SIZE = 720
 CORNER = 90
@@ -947,7 +949,7 @@ class LocalMonopoly:
     def roll_dice(self) -> None:
         if self.phase not in {"roll", "extra_roll"} or self.dice_animating:
             return
-        die_one, die_two = random.randint(1, 6), random.randint(1, 6)
+        die_one, die_two = roll_dice_pair()
         self.dice_animating = True
         self.roll_button.state(["disabled"])
         self.pay_jail_button.state(["disabled"])
